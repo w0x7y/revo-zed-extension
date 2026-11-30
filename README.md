@@ -26,11 +26,14 @@ with exact Zig 0.17.0 on your PATH:
 ```sh
 zig build -Doptimize=safe
 install -Dm755 zig-out/bin/revo "$HOME/.local/bin/revo"
+mkdir -p "$HOME/.local/lib/revo" && cp -r zig-out/lib/std "$HOME/.local/lib/revo/"
 export PATH="$HOME/.local/bin:$PATH"
 revo --help
 ```
 
-check that the help now lists `lsp`, then restart Zed. if you pass
+revo loads `std:` modules, as in `use "std:testing"`, from `lib/revo/std`
+beside its `bin` folder. check that the help now lists `lsp`, then restart
+Zed. if you pass
 `-Dfeatures`, keep `lsp` in the list. see [Revo's source installation guide](https://github.com/if-not-nil/revo#install-from-source)
 for checkout and toolchain setup.
 
