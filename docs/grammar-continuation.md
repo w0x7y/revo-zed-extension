@@ -9,7 +9,7 @@ grammar 0.1.7, updated from `76346536442db0a78cc2325058b6d82a6448dbaa`. The new
 commit lets `spawn` take member and method calls, as the compiler does.
 
 The audit uses Revo compiler commit
-[`544bc65110d2ea912c24e222ec7309d9e20b104e`](https://github.com/if-not-nil/revo/commit/544bc65110d2ea912c24e222ec7309d9e20b104e)
+[`43241fad64b3b2c3d28257fdc55a57a4f9859a47`](https://github.com/if-not-nil/revo/commit/43241fad64b3b2c3d28257fdc55a57a4f9859a47)
 and Tree-sitter CLI 0.26.9. It moved from
 `e94e6d89ddaabb3249b38c1b10df87c700d1e8dc` to
 `f0034ab75aaf49d65bc1b4769987f99380383fcb` on 2026-10-10, when upstream
@@ -35,8 +35,13 @@ keywords and merged its formatter, to
 only how its formatter spaces `..`, to
 `87719dc9ab33b865bc2a6fee35b7ed70d90abb36` on 2026-11-14, when upstream added
 leading-bar unions, made ranges values and moved `re`, `csv`, `compress` and
-`base64` into `std`, and to the current commit on 2026-11-15, when upstream
-dropped a stale `iter.range` declaration and fixed a scheduler thread-local. Only the moves to `eefa192`,
+`base64` into `std`, to `2d0306cec2d2181b417945c3475d749c0370b0cd` on 2026-11-15, when upstream
+dropped a stale `iter.range` declaration and fixed a scheduler thread-local,
+to `544bc65110d2ea912c24e222ec7309d9e20b104e` on 2026-11-18, and to the current commit on 2026-11-30,
+when upstream rewrote `net`, added `proc`, `rng(seed)` and dynamic library
+loading, moved `argparse`, `dataframe`, `datetime`, `stats` and the test
+assertions into `std`, and let an optional record field be named after a
+keyword, as in `{?type: string}`, which the grammar already parses. Only the moves to `eefa192`,
 `2ef8637` and `87719dc` changed the grammar. `eefa192` removes the `num` and `int` type aliases,
 and its parent,
 [`8680d687a0ea04e1738c5d1e67ce0863134cc677`](https://github.com/if-not-nil/revo/commit/8680d687a0ea04e1738c5d1e67ce0863134cc677),
@@ -46,8 +51,8 @@ The original upstream grammar base is `610fa6a4ff0fecd9cc81806e5e85ea61c92091b4`
 
 ## Verified coverage
 
-All 75 supported checked-in compiler `.rv` fixtures parse without errors.
-On the same 76 fixtures the original grammar parses 19 and the previous pin
+All 76 supported checked-in compiler `.rv` fixtures parse without errors.
+On the 76 fixtures of the `2d0306c` audit, the original grammar parses 19 and the previous pin
 `06beb1e` 74; it fails on `src/std/re.rv`, which declares `match?`. The remaining `issues/match.rv` fixture contains unfinished
 `..rest` table patterns and range match patterns. The current compiler
 rejects `..rest` while parsing and range patterns while compiling; the
@@ -58,7 +63,7 @@ excluding it from the result.
 The public grammar pin and the compiler audit were refreshed on 2026-11-08 for
 `2ef8637`, the audit again on 2026-11-10 for `ebf3e79`, which needs no
 grammar change, both on 2026-11-14 for `87719dc`, and the audit on 2026-11-15
-for `2d0306c`, which needs no grammar change, and on 2026-11-18 for `544bc65`, which also needs none. The pin refreshed on 2026-10-28 followed `eefa192`:
+for `2d0306c`, which needs no grammar change, on 2026-11-18 for `544bc65`, which also needs none, and on 2026-11-30 for `43241fa`, which needs none either. The pin refreshed on 2026-10-28 followed `eefa192`:
 `macro`, `proc` and `skip` are now ordinary names, so the grammar has no
 macro, procedural macro or quasiquote nodes and a backtick is a syntax error;
 `skip` still marks `test/skip`. A trailing `!` is part of an ordinary call
